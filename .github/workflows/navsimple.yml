@@ -1,0 +1,17 @@
+name: NavSimple
+on:
+  workflow_dispatch:
+  push:
+    paths: [navsimple.zip]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.7' }
+      - run: unzip -o navsimple.zip -d app-src && gradle -p app-src assembleDebug
+      - uses: actions/upload-artifact@v4
+        with: { name: NavSimple-apk, path: app-src/build/outputs/apk/debug/*.apk }
